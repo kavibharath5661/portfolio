@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavibharath G — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F5F7;
+    --surface:#FFFFFF;
+    --ink:#14171C;
+    --muted:#6B7280;
+    --amber:#F2994A;
+    --teal:#1F6F78;
+    --line:#E2E4E8;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  section{padding:96px 0;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:600;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px;}
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,245,247,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1140px;margin:0 auto;padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .nav-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted);flex-wrap:wrap;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;
+    background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--teal);}
+
+  /* HERO */
+  .hero{
+    padding-top:72px;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:42px 42px;
+    background-position:center -1px;
+    -webkit-mask-image:linear-gradient(to bottom, black 0%, black 65%, transparent 100%);
+    mask-image:linear-gradient(to bottom, black 0%, black 65%, transparent 100%);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;
+  }
+  .hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.1;margin-bottom:22px;}
+  .hero h1 .hl{color:var(--teal);}
+  .hero p.lede{font-size:17px;color:var(--muted);max-width:46ch;margin-bottom:32px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;
+    padding:13px 22px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--ink);color:var(--bg);}
+  .btn-primary:hover{background:var(--teal);transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-1px);}
+
+  /* dashboard card */
+  .dash-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 22px;box-shadow:0 18px 40px -24px rgba(20,23,28,0.35);
+  }
+  .dash-title{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:18px;
+  }
+  .metric-row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 0;border-top:1px solid var(--line);
+  }
+  .metric-row:first-of-type{border-top:none;padding-top:0;}
+  .metric-label{font-size:14px;font-weight:500;}
+  .metric-label span{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px;}
+  .spark{width:96px;height:34px;flex-shrink:0;}
+  .spark path{
+    fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:260;stroke-dashoffset:260;
+    animation:draw 1.6s ease-out forwards;
+  }
+  .spark circle{fill:var(--amber);opacity:0;animation:dot .4s ease-out forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes dot{to{opacity:1;}}
+  .dash-foot{
+    margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--muted);font-style:italic;
+  }
+
+  /* ticker */
+  .ticker{
+    margin-top:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:16px 0;display:flex;gap:28px;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);
+  }
+  .ticker b{color:var(--ink);font-weight:600;}
+  .ticker .sep{color:var(--amber);}
+
+  /* generic section heading */
+  .sec-head{margin-bottom:44px;max-width:60ch;}
+  .sec-head h2{font-size:clamp(26px,3vw,34px);}
+  .sec-head p{color:var(--muted);margin-top:10px;font-size:15.5px;}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;}
+  .about-grid p{color:var(--ink);font-size:16px;margin-bottom:16px;}
+  .do-list{display:grid;gap:14px;}
+  .do-item{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;}
+  .do-item::before{
+    content:"";width:9px;height:9px;margin-top:5px;flex-shrink:0;
+    background:var(--teal);border-radius:2px;
+  }
+  .do-item:nth-child(even)::before{background:var(--amber);}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .skill-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px;
+  }
+  .skill-card h3{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--teal);margin-bottom:12px;
+    padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .skill-card p{font-size:14px;color:var(--ink);line-height:1.65;}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);
+    border-radius:var(--radius);padding:26px 26px 24px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .proj-card.amber{border-left-color:var(--amber);}
+  .proj-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(20,23,28,0.4);}
+  .proj-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;
+    color:var(--teal);text-transform:uppercase;margin-bottom:10px;display:inline-block;
+  }
+  .proj-card.amber .proj-tag{color:var(--amber);}
+  .proj-card h3{font-size:18.5px;margin-bottom:10px;line-height:1.3;}
+  .proj-card p{font-size:14.5px;color:var(--muted);margin-bottom:16px;}
+  .stack{display:flex;gap:10px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);}
+  .stack span{background:var(--bg);border:1px solid var(--line);padding:4px 9px;border-radius:6px;}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line);}
+  .tl-item{position:relative;padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--surface);border:2px solid var(--teal);
+  }
+  .tl-item.current::before{border-color:var(--amber);}
+  .tl-year{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);margin-bottom:6px;}
+  .tl-item h3{font-size:17px;margin-bottom:4px;}
+  .tl-item p{font-size:14.5px;color:var(--muted);}
+  .tl-item p b{color:var(--ink);font-weight:600;}
+
+  /* certifications */
+  .cert-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 28px;display:flex;gap:22px;align-items:flex-start;max-width:640px;
+  }
+  .cert-badge{
+    width:46px;height:46px;border-radius:10px;background:var(--ink);color:var(--bg);
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+    font-weight:600;font-size:13px;flex-shrink:0;
+  }
+  .cert-card h3{font-size:17px;margin-bottom:4px;}
+  .cert-card p{font-size:14.5px;color:var(--muted);}
+  .cert-issuer{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);margin-bottom:8px;display:block;}
+
+  /* contact */
+  .contact-sec{background:var(--ink);color:var(--bg);}
+  .contact-sec .eyebrow{color:var(--amber);}
+  .contact-sec h2{font-size:clamp(28px,4vw,42px);max-width:18ch;margin-bottom:18px;color:var(--bg);}
+  .contact-sec p.lede{color:#A8ADB6;max-width:52ch;margin-bottom:36px;}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:48px;}
+  .contact-link{
+    border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:16px 18px;
+    font-size:14px;transition:border-color .15s ease, background .15s ease;
+  }
+  .contact-link:hover{border-color:var(--amber);background:rgba(255,255,255,0.04);}
+  .contact-link span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#888E98;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+  .footer-line{
+    border-top:1px solid rgba(255,255,255,0.12);padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#888E98;
+  }
+
+  /* fade up */
+  .fade-up{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .fade-up.in-view{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .spark path{animation:none;stroke-dashoffset:0;}
+    .spark circle{animation:none;opacity:1;}
+    .fade-up{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .skill-grid{grid-template-columns:repeat(2,1fr);}
+    .proj-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:repeat(2,1fr);}
+    section{padding:72px 0;}
+  }
+  @media (max-width:560px){
+    .nav-links{display:none;}
+    .skill-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-name">Kavibharath G</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </div>
+    <a class="nav-cta" href="mailto:kavibharath5661@gmail.com">Email me</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Data Analyst · VIT Vellore</div>
+        <h1>Turning data into <span class="hl">decisions</span>, not just dashboards.</h1>
+        <p class="lede">Final-year M.Tech (Integrated) student in Data Science, focused on finding the signal in messy data — cleaning it, modeling it, and putting it in front of the people who need to act on it.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:kavibharath5661@gmail.com">Email me →</a>
+          <a class="btn btn-ghost" href="https://github.com/kavibharath5661" target="_blank" rel="noopener">View GitHub</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/kavibharathg" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="ticker">
+          <span><b>8.14</b>/10 CGPA</span>
+          <span class="sep">·</span>
+          <span><b>AI-900</b> Azure Certified</span>
+          <span class="sep">·</span>
+          <span><b>4</b> Applied Projects</span>
+          <span class="sep">·</span>
+          <span>Kanchipuram, Tamil Nadu</span>
+        </div>
+      </div>
+
+      <div class="dash-card fade-up">
+        <div class="dash-title">Core focus areas</div>
+
+        <div class="metric-row">
+          <div class="metric-label">EDA &amp; Cleaning<span>Pandas · NumPy · SQL</span></div>
+          <svg class="spark" viewBox="0 0 96 34" aria-hidden="true">
+            <path d="M2,28 L16,24 L28,26 L40,16 L54,18 L68,9 L82,11 L94,4" stroke="#1F6F78"/>
+            <circle cx="94" cy="4" r="3.4" style="animation-delay:1.5s"/>
+          </svg>
+        </div>
+        <div class="metric-row">
+          <div class="metric-label">Predictive Modeling<span>Scikit-learn · TensorFlow</span></div>
+          <svg class="spark" viewBox="0 0 96 34" aria-hidden="true">
+            <path d="M2,22 L16,26 L28,14 L40,18 L54,8 L68,13 L82,5 L94,7" stroke="#F2994A" style="animation-delay:.25s"/>
+            <circle cx="94" cy="7" r="3.4" fill="#F2994A" style="animation-delay:1.75s"/>
+          </svg>
+        </div>
+        <div class="metric-row">
+          <div class="metric-label">BI &amp; Visualization<span>Power BI · Tableau</span></div>
+          <svg class="spark" viewBox="0 0 96 34" aria-hidden="true">
+            <path d="M2,26 L16,20 L28,22 L40,12 L54,15 L68,6 L82,9 L94,3" stroke="#1F6F78" style="animation-delay:.5s"/>
+            <circle cx="94" cy="3" r="3.4" style="animation-delay:2s"/>
+          </svg>
+        </div>
+
+        <div class="dash-foot">"Passionate about transforming data into business decisions."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="fade-up">
+        <div class="sec-head" style="margin-bottom:24px;">
+          <h2>About</h2>
+        </div>
+        <p>I'm a final-year M.Tech Integrated student in Computer Science &amp; Engineering (Data Science) at VIT Vellore, with a CGPA of 8.14/10. My work sits at the intersection of statistics, code, and storytelling — I take in raw, messy data and walk out with something a business can actually decide on.</p>
+        <p>Most of my hands-on experience comes from academic projects that mix computer vision, NLP, and classic ML — but the throughline is always the same: clean the data properly, validate the model honestly, and visualize the result so it's obvious what to do next. I'm Microsoft Azure AI Fundamentals (AI-900) certified and comfortable across the full pipeline, from SQL queries to Power BI dashboards.</p>
+      </div>
+      <div class="fade-up do-list">
+        <div class="do-item">Data cleaning, wrangling &amp; exploratory analysis</div>
+        <div class="do-item">Statistical modeling &amp; feature engineering</div>
+        <div class="do-item">Dashboards &amp; reporting in Power BI / Tableau</div>
+        <div class="do-item">Predictive ML — regression, classification, clustering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <h2>Skills</h2>
+      <p>The toolkit I reach for, grouped the way I actually use it.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card fade-up">
+        <h3>Programming</h3>
+        <p>Python, SQL, Java (Basic), HTML</p>
+      </div>
+      <div class="skill-card fade-up">
+        <h3>Data Analysis</h3>
+        <p>Data Cleaning, Data Wrangling, EDA, Feature Engineering, Statistical Analysis, Data Validation</p>
+      </div>
+      <div class="skill-card fade-up">
+        <h3>Visualization</h3>
+        <p>Power BI, Tableau, Matplotlib, Seaborn</p>
+      </div>
+      <div class="skill-card fade-up">
+        <h3>Machine Learning</h3>
+        <p>Regression, Classification, Clustering, Model Evaluation, Hyperparameter Tuning, Scikit-learn, TensorFlow</p>
+      </div>
+      <div class="skill-card fade-up">
+        <h3>Database</h3>
+        <p>Microsoft SQL Server, MySQL</p>
+      </div>
+      <div class="skill-card fade-up">
+        <h3>Tools</h3>
+        <p>Git, GitHub, Jupyter Notebook, Streamlit, Excel, Azure AI-900</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <h2>Projects</h2>
+      <p>Academic projects where data and a real problem met.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card fade-up">
+        <span class="proj-tag">Computer Vision · NLP</span>
+        <h3>AI-Based Proctorless Examination Integrity Monitoring System</h3>
+        <p>Real-time monitoring system combining eye-gaze tracking, face detection, and speech analysis to flag suspicious behaviour in online exams, with an encrypted integrity-score for secure reporting.</p>
+        <div class="stack"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>NLP</span></div>
+      </div>
+      <div class="proj-card amber fade-up">
+        <span class="proj-tag">Deep Learning</span>
+        <h3>Real-Time Sign Language Recognition Using CNN</h3>
+        <p>A CNN trained to recognize sign language gestures from live webcam input, with a real-time OpenCV prediction pipeline built to improve communication accessibility.</p>
+        <div class="stack"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>OpenCV</span></div>
+      </div>
+      <div class="proj-card fade-up">
+        <span class="proj-tag">Machine Learning</span>
+        <h3>Malaria Cell Detection Using Genetic Algorithm</h3>
+        <p>Image-processing and ML pipeline for classifying malaria-infected cells, using genetic algorithms for feature selection and hyperparameter tuning to lift accuracy while cutting compute cost.</p>
+        <div class="stack"><span>Python</span><span>Scikit-learn</span><span>OpenCV</span><span>Jupyter</span></div>
+      </div>
+      <div class="proj-card amber fade-up">
+        <span class="proj-tag">Blockchain</span>
+        <h3>Farm-to-Fork Supply Chain Transparency</h3>
+        <p>A decentralized supply chain system enabling secure product traceability from farm to consumer, using Ethereum smart contracts for tamper-proof transaction records.</p>
+        <div class="stack"><span>Solidity</span><span>Ethereum</span><span>Smart Contracts</span><span>REST APIs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <h2>Education</h2>
+    </div>
+    <div class="timeline fade-up">
+      <div class="tl-item current">
+        <div class="tl-year">2021 — Present</div>
+        <h3>M.Tech Integrated, CSE (Data Science)</h3>
+        <p>Vellore Institute of Technology, Vellore · <b>CGPA 8.14/10</b></p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2020 — 2021</div>
+        <h3>Higher Secondary Certificate (12th)</h3>
+        <p>Bharathi Dhasan Matric Hr. Sec. School, Kanchipuram · <b>95.6%</b></p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2018 — 2019</div>
+        <h3>Secondary School Leaving Certificate (10th)</h3>
+        <p>Bharathi Dhasan Matric Hr. Sec. School, Kanchipuram · <b>92.6%</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <h2>Certification</h2>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-badge">AI<br>900</div>
+      <div>
+        <span class="cert-issuer">Microsoft / Etrain India</span>
+        <h3>Microsoft Certified: Azure AI Fundamentals (AI-900)</h3>
+        <p>Covers Azure AI services, machine learning fundamentals, and cloud-based model deployment workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Open to Data Analyst roles</div>
+    <h2 class="fade-up">Let's turn your data into a decision.</h2>
+    <p class="lede fade-up">I'm currently looking for data analyst opportunities where I can take messy, real-world data and turn it into something a team can act on. Reach out — I reply fast.</p>
+    <div class="contact-grid fade-up">
+      <a class="contact-link" href="mailto:kavibharath5661@gmail.com"><span>Email</span>kavibharath5661@gmail.com</a>
+      <a class="contact-link" href="tel:+919363095574"><span>Phone</span>+91 93630 95574</a>
+      <a class="contact-link" href="https://linkedin.com/in/kavibharathg" target="_blank" rel="noopener"><span>LinkedIn</span>/in/kavibharathg</a>
+      <a class="contact-link" href="https://github.com/kavibharath5661" target="_blank" rel="noopener"><span>GitHub</span>/kavibharath5661</a>
+    </div>
+    <div class="footer-line">
+      <span>Kavibharath G · Kanchipuram, Tamil Nadu, India</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
